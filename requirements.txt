@@ -1,0 +1,19 @@
+# Core data analysis
+pandas>=1.5.0
+numpy>=1.23.0
+
+# Visualization
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# Network analysis
+networkx>=2.8.0
+
+# NLP and text processing
+nltk>=3.8.0
+textblob>=0.17.0
+spacy>=3.5.0
+scikit-learn>=1.2.0
+
+# Document handling
+python-docx>=0.8.11
