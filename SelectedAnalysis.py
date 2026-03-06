@@ -182,13 +182,13 @@ class CompleteAdvancedAnalyzer:
         self._initialize_ml_components()
         
         # Process ENTIRE document
-        print("\nðŸ”¬ Applying Advanced ML/NLP Analysis...")
+        print("\n Applying Advanced ML/NLP Analysis...")
         self.sentences = self._extract_all_sentences()
         self.paragraphs = self._extract_all_paragraphs()
         self.tokens = self._tokenize_entire_document()
         
         # Advanced ML analysis - FOCUSED on your 6 categories
-        print("\nðŸ¤– Running Machine Learning Models...")
+        print("\n Running Machine Learning Models...")
         self.topics = self._extract_focused_topics()
         self.entities = self._extract_named_entities()
         self.semantic_clusters = self._cluster_semantic_content()
@@ -242,12 +242,12 @@ class CompleteAdvancedAnalyzer:
             
             combined = '\n'.join(full_text)
             
-            print(f"\nðŸ“„ COMPLETE Document Loaded:")
-            print(f"  â€¢ Total characters: {len(combined):,}")
-            print(f"  â€¢ Total words: {len(combined.split()):,}")
-            print(f"  â€¢ Total paragraphs: {para_count}")
-            print(f"  â€¢ Total tables: {table_count}")
-            print(f"  â€¢ Estimated pages: ~68")
+            print(f"\n COMPLETE Document Loaded:")
+            print(f"   Total characters: {len(combined):,}")
+            print(f"   Total words: {len(combined.split()):,}")
+            print(f"   Total paragraphs: {para_count}")
+            print(f"   Total tables: {table_count}")
+            print(f"   Estimated pages: ~68")
             
             return combined
             
@@ -404,7 +404,7 @@ class CompleteAdvancedAnalyzer:
             }
         }
         
-        print("\nâœ” Defined 6 FOCUSED categories:")
+        print("\n Defined 6 FOCUSED categories:")
         for cat, info in self.categories.items():
             print(f"  {cat}. {info['name']}: {len(info['keywords'])} keywords")
     
@@ -462,7 +462,7 @@ class CompleteAdvancedAnalyzer:
         # KMeans for clustering
         self.kmeans = KMeans(n_clusters=6, random_state=42, n_init=10)
         
-        print("âœ” ML/NLP components initialized with FOCUSED parameters")
+        print(" ML/NLP components initialized with FOCUSED parameters")
     
     def _extract_all_sentences(self):
         """Extract ALL sentences from complete document"""
@@ -495,14 +495,14 @@ class CompleteAdvancedAnalyzer:
                 cleaned.append(sent)
                 seen.add(sent)
         
-        print(f"âœ” Extracted {len(cleaned)} unique sentences from entire document")
+        print(f" Extracted {len(cleaned)} unique sentences from entire document")
         return cleaned
     
     def _extract_all_paragraphs(self):
         """Extract ALL paragraphs"""
         paragraphs = re.split(r'\n\n+', self.full_text)
         cleaned_paras = [p.strip() for p in paragraphs if len(p.split()) >= 10]
-        print(f"âœ” Extracted {len(cleaned_paras)} paragraphs")
+        print(f" Extracted {len(cleaned_paras)} paragraphs")
         return cleaned_paras
     
     def _tokenize_entire_document(self):
@@ -514,12 +514,12 @@ class CompleteAdvancedAnalyzer:
             for t in tokens 
             if t.isalpha() and len(t) > 2 and t not in self.stop_words
         ]
-        print(f"âœ” Extracted {len(filtered_tokens)} tokens")
+        print(f" Extracted {len(filtered_tokens)} tokens")
         return filtered_tokens
     
     def _extract_focused_topics(self):
         """Extract topics FOCUSED on your 6 categories"""
-        print("\nðŸŽ¯ Extracting FOCUSED topics for 6 categories...")
+        print("\n Extracting FOCUSED topics for 6 categories...")
         
         topics = {}
         
@@ -573,10 +573,10 @@ class CompleteAdvancedAnalyzer:
                 topics[cat_name] = keywords[:15]
         
         # Print focused topics
-        print(f"\nâœ” Extracted FOCUSED topics for {len(topics)} categories:")
+        print(f"\n Extracted FOCUSED topics for {len(topics)} categories:")
         for cat_name, words in topics.items():
             print(f"  {cat_name}:")
-            print(f"    â†’ {', '.join(words[:8])}")
+            print(f"     {', '.join(words[:8])}")
         
         return topics
     
@@ -635,7 +635,7 @@ class CompleteAdvancedAnalyzer:
             except:
                 continue
         
-        print(f"âœ” Extracted entities: {len(entities)} types")
+        print(f" Extracted entities: {len(entities)} types")
         return dict(entities)
     
     def _cluster_semantic_content(self):
@@ -652,7 +652,7 @@ class CompleteAdvancedAnalyzer:
             for sent, cluster_id in zip(self.sentences, clusters):
                 clustered[cluster_id].append(sent)
             
-            print(f"âœ” Created {len(clustered)} semantic clusters")
+            print(f"- Created {len(clustered)} semantic clusters")
             return dict(clustered)
             
         except Exception as e:
@@ -661,7 +661,7 @@ class CompleteAdvancedAnalyzer:
     
     def _ml_categorize_all_content(self):
         """Categorize ALL content using FOCUSED ML approach"""
-        print("\nðŸ” Categorizing content with FOCUSED keyword matching...")
+        print("\n Categorizing content with FOCUSED keyword matching...")
         
         categorized = {cat: [] for cat in self.categories.keys()}
         
@@ -682,7 +682,7 @@ class CompleteAdvancedAnalyzer:
                     categorized[cat].append(sent)
         
         # Print results
-        print("\nâœ” Content categorized:")
+        print("\n Content categorized:")
         for cat, info in self.categories.items():
             count = len(categorized[cat])
             pct = (count / len(self.sentences)) * 100 if self.sentences else 0
@@ -737,7 +737,7 @@ class CompleteAdvancedAnalyzer:
     
     def _extract_keywords_complete(self):
         """Extract keywords from ENTIRE document - FIXED"""
-        print("\nðŸ”‘ Extracting keywords from complete document...")
+        print("\n Extracting keywords from complete document...")
         
         # FIXED: Use sentences as documents, not single text
         try:
@@ -757,7 +757,7 @@ class CompleteAdvancedAnalyzer:
                 if score > 0:
                     keyword_freq[feature_names[i]] = int(score * 10000)
             
-            print(f"âœ” Extracted {len(keyword_freq)} keywords")
+            print(f" Extracted {len(keyword_freq)} keywords")
             return keyword_freq
             
         except Exception as e:
@@ -878,14 +878,14 @@ class CompleteAdvancedAnalyzer:
         }
         for folder in self.folders.values():
             os.makedirs(folder, exist_ok=True)
-        print(f"\nðŸ“ Output folder: {self.output_folder}/")
+        print(f"\n Output folder: {self.output_folder}/")
     
     def _save_figure(self, fig, name):
         """Save figure"""
         path = os.path.join(self.folders['charts'], f"{name}.png")
         fig.savefig(path, dpi=300, bbox_inches='tight', facecolor='white', edgecolor='none')
         plt.close(fig)
-        print(f"  âœ” Saved: {name}.png")
+        print(f"   Saved: {name}.png")
     
     def _print_ml_summary(self):
         """Print ML analysis summary"""
@@ -893,25 +893,25 @@ class CompleteAdvancedAnalyzer:
         print("MACHINE LEARNING ANALYSIS COMPLETE")
         print("="*70)
         
-        print("\nðŸ“Š FOCUSED Category Analysis:")
+        print("\n FOCUSED Category Analysis:")
         for cat, info in self.categories.items():
             count = len(self.categorized_content[cat])
             intensity = self.topic_intensity.get(cat, 0)
             sentiment = self.sentiment_scores.get(cat, 0)
             print(f"  {cat}. {info['name']:35} : {count:4} sentences | {intensity:5.1f}% | Sentiment: {sentiment:+.3f}")
         
-        print("\nðŸŽ¯ FOCUSED Topics by Category:")
+        print("\n FOCUSED Topics by Category:")
         for cat_name, words in list(self.topics.items())[:3]:
             print(f"  {cat_name}:")
-            print(f"    â†’ {', '.join(words[:8])}")
+            print(f"     {', '.join(words[:8])}")
         
-        print("\nðŸ‘¥ Stakeholder Analysis:")
+        print("\n Stakeholder Analysis:")
         if self.stakeholders:
             top_5 = sorted(self.stakeholders.items(), key=lambda x: x[1], reverse=True)[:5]
             for stakeholder, count in top_5:
                 print(f"  {stakeholder:20} : {count:4} mentions")
         
-        print("\nðŸ”‘ Top Keywords (TF-IDF):")
+        print("\n Top Keywords (TF-IDF):")
         for word, score in list(self.keyword_frequency.most_common(15)):
             print(f"  {word:25} : {score:5}")
     
@@ -926,7 +926,7 @@ class CompleteAdvancedAnalyzer:
         
         # Calculate from ML analysis
         if not self.stakeholders:
-            print("  âš  No stakeholder data available")
+            print("   No stakeholder data available")
             return
             
         total = sum(self.stakeholders.values())
@@ -961,20 +961,20 @@ class CompleteAdvancedAnalyzer:
         
         # Right panel
         ax2.text(0.05, 0.9, 'MISSING VOICES IDENTIFIED:', fontsize=12, fontweight='bold', transform=ax2.transAxes)
-        ax2.text(0.05, 0.80, f'âš  CRITICALLY MISSING (<5%):', fontsize=11, color='red', transform=ax2.transAxes)
+        ax2.text(0.05, 0.80, f'- CRITICALLY MISSING (<5%):', fontsize=11, color='red', transform=ax2.transAxes)
         
         y_pos = 0.70
         for voice in missing[:5]:
             pct = stakeholder_pct[voice]
-            ax2.text(0.1, y_pos, f"â€¢ {voice}: {pct:.1f}%", fontsize=10, transform=ax2.transAxes)
+            ax2.text(0.1, y_pos, f" {voice}: {pct:.1f}%", fontsize=10, transform=ax2.transAxes)
             y_pos -= 0.07
         
-        ax2.text(0.05, 0.35, 'ðŸ“‹ RECOMMENDATIONS:', fontsize=11, fontweight='bold', transform=ax2.transAxes)
+        ax2.text(0.05, 0.35, '- RECOMMENDATIONS:', fontsize=11, fontweight='bold', transform=ax2.transAxes)
         recommendations = [
-            'â€¢ Actively seek input from underrepresented groups',
-            'â€¢ Create targeted engagement strategies',
-            'â€¢ Ensure inclusive consultation processes',
-            'â€¢ Consider quota systems for missing voices'
+            '- Actively seek input from underrepresented groups',
+            '- Create targeted engagement strategies',
+            '- Ensure inclusive consultation processes',
+            '- Consider quota systems for missing voices'
         ]
         y_pos = 0.27
         for rec in recommendations:
@@ -1048,8 +1048,8 @@ class CompleteAdvancedAnalyzer:
         
         ax3.axhline(y=5, color='gray', linestyle='--', alpha=0.5)
         ax3.axvline(x=5, color='gray', linestyle='--', alpha=0.5)
-        ax3.set_xlabel('Current Action Level â†’')
-        ax3.set_ylabel('Potential Impact â†’')
+        ax3.set_xlabel('Current Action Level -->')
+        ax3.set_ylabel('Potential Impact -->')
         ax3.set_title('Priority Matrix: Impact vs Action', fontweight='bold')
         ax3.legend(fontsize=7, loc='center left', bbox_to_anchor=(1, 0.5))
         ax3.set_xlim(0, 10)
@@ -1069,15 +1069,15 @@ class CompleteAdvancedAnalyzer:
         ax4 = plt.subplot(2, 2, 4)
         
         ax4.text(0.05, 0.95, 'ACTION GAP INSIGHTS:', fontsize=11, fontweight='bold', transform=ax4.transAxes)
-        ax4.text(0.05, 0.85, f'âš  CRITICAL GAPS (>60%):', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.1, 0.78, f'â€¢ {sum(1 for v in gaps.values() if abs(v) > 60)} categories need immediate action', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.65, f'ðŸ” MODERATE GAPS (40-60%):', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.1, 0.58, f'â€¢ {sum(1 for v in gaps.values() if 40 <= abs(v) <= 60)} categories partially addressed', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.45, f'âœ“ SMALL GAPS (<40%):', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.1, 0.38, f'â€¢ {sum(1 for v in gaps.values() if abs(v) < 40)} categories well-addressed', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.85, f'- CRITICAL GAPS (>60%):', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.1, 0.78, f' {sum(1 for v in gaps.values() if abs(v) > 60)} categories need immediate action', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.65, f'MODERATE GAPS (40-60%):', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.1, 0.58, f' {sum(1 for v in gaps.values() if 40 <= abs(v) <= 60)} categories partially addressed', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.45, f'SMALL GAPS (<40%):', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.1, 0.38, f' {sum(1 for v in gaps.values() if abs(v) < 40)} categories well-addressed', fontsize=9, transform=ax4.transAxes)
         ax4.text(0.05, 0.25, 'KEY FINDING:', fontsize=10, fontweight='bold', transform=ax4.transAxes)
-        ax4.text(0.05, 0.18, f'â€¢ {problems} problems, {solutions} solutions identified', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.11, f'â€¢ Gap ratio: {problems/max(solutions,1):.1f}:1', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.18, f' {problems} problems, {solutions} solutions identified', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.11, f'Gap ratio: {problems/max(solutions,1):.1f}:1', fontsize=9, transform=ax4.transAxes)
         
         ax4.axis('off')
         
@@ -1130,15 +1130,15 @@ class CompleteAdvancedAnalyzer:
         
         # Right panel with ML insights
         ax2.text(0.05, 0.95, 'CRITICAL PATH ANALYSIS:', fontsize=11, fontweight='bold', transform=ax2.transAxes)
-        ax2.text(0.05, 0.85, 'âš« PRIMARY DEPENDENCIES:', fontsize=10, transform=ax2.transAxes)
-        ax2.text(0.1, 0.78, 'â€¢ Job Losses â†’ Youth Retention â†’ AI Awareness', fontsize=9, transform=ax2.transAxes)
-        ax2.text(0.1, 0.72, 'â€¢ Tech Barriers â†’ Income Opportunities', fontsize=9, transform=ax2.transAxes)
-        ax2.text(0.05, 0.60, 'ðŸ”„ FEEDBACK LOOPS:', fontsize=10, transform=ax2.transAxes)
-        ax2.text(0.1, 0.53, 'â€¢ Diversification â†â†’ Income', fontsize=9, transform=ax2.transAxes)
-        ax2.text(0.1, 0.47, 'â€¢ Youth Retention â† Tech Adoption', fontsize=9, transform=ax2.transAxes)
-        ax2.text(0.05, 0.35, 'Ã— BOTTLENECKS:', fontsize=10, transform=ax2.transAxes)
-        ax2.text(0.1, 0.28, 'â€¢ Tech Barriers (blocks multiple paths)', fontsize=9, transform=ax2.transAxes)
-        ax2.text(0.1, 0.22, 'â€¢ Youth Retention (enables key transitions)', fontsize=9, transform=ax2.transAxes)
+        ax2.text(0.05, 0.85, 'PRIMARY DEPENDENCIES:', fontsize=10, transform=ax2.transAxes)
+        ax2.text(0.1, 0.78, 'Job Losses -> Youth Retention -> AI Awareness', fontsize=9, transform=ax2.transAxes)
+        ax2.text(0.1, 0.72, 'Tech Barriers -> Income Opportunities', fontsize=9, transform=ax2.transAxes)
+        ax2.text(0.05, 0.60, 'FEEDBACK LOOPS:', fontsize=10, transform=ax2.transAxes)
+        ax2.text(0.1, 0.53, 'Diversification <-> Income', fontsize=9, transform=ax2.transAxes)
+        ax2.text(0.1, 0.47, 'Youth Retention <-> Tech Adoption', fontsize=9, transform=ax2.transAxes)
+        ax2.text(0.05, 0.35, 'BOTTLENECKS:', fontsize=10, transform=ax2.transAxes)
+        ax2.text(0.1, 0.28, 'Tech Barriers (blocks multiple paths)', fontsize=9, transform=ax2.transAxes)
+        ax2.text(0.1, 0.22, 'Youth Retention (enables key transitions)', fontsize=9, transform=ax2.transAxes)
         
         ax2.axis('off')
         
@@ -1209,7 +1209,7 @@ class CompleteAdvancedAnalyzer:
         colors = ['#FF6B6B' if v < 0 else '#4ECDC4' for v in values]
         
         ax3.barh(names, values, color=colors)
-        ax3.set_xlabel('Momentum (Negative â† â†’ Positive)')
+        ax3.set_xlabel('Momentum (Negative <-- --> Positive)')
         ax3.set_title('Current Momentum by Category', fontweight='bold')
         ax3.axvline(x=0, color='black', linewidth=1)
         
@@ -1217,15 +1217,15 @@ class CompleteAdvancedAnalyzer:
         ax4 = plt.subplot(2, 2, 4)
         
         ax4.text(0.05, 0.95, 'TRAJECTORY PREDICTIONS:', fontsize=11, fontweight='bold', transform=ax4.transAxes)
-        ax4.text(0.05, 0.85, 'ðŸ“ˆ POSITIVE TRENDS:', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.05, 0.78, 'â€¢ Diversification showing steady growth', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.71, 'â€¢ AI Awareness approaching inflection point', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.60, 'ðŸ“‰ CONCERNING TRENDS:', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.05, 0.53, 'â€¢ Job Losses declining but slowly', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.46, 'â€¢ Tech Barriers momentum still negative', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.35, 'âš  EARLY WARNING INDICATORS:', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.05, 0.28, 'â€¢ Youth Retention at critical juncture', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.21, 'â€¢ Income impact volatility increasing', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.85, 'POSITIVE TRENDS:', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.05, 0.78, 'Diversification showing steady growth', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.71, 'AI Awareness approaching inflection point', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.60, 'CONCERNING TRENDS:', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.05, 0.53, 'Job Losses declining but slowly', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.46, 'Tech Barriers momentum still negative', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.35, 'EARLY WARNING INDICATORS:', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.05, 0.28, 'Youth Retention at critical juncture', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.21, 'Income impact volatility increasing', fontsize=9, transform=ax4.transAxes)
         
         ax4.axis('off')
         
@@ -1309,8 +1309,8 @@ class CompleteAdvancedAnalyzer:
         
         ax3.axhline(y=5, color='gray', linestyle='--', alpha=0.5)
         ax3.axvline(x=5, color='gray', linestyle='--', alpha=0.5)
-        ax3.set_xlabel('Readiness â†’')
-        ax3.set_ylabel('Potential Impact â†’')
+        ax3.set_xlabel('Readiness -->')
+        ax3.set_ylabel('Potential Impact -->')
         ax3.set_title('Readiness vs Impact Matrix', fontweight='bold')
         ax3.legend(handles=legend_elements, fontsize=7, loc='center left', bbox_to_anchor=(1, 0.5))
         ax3.set_xlim(0, 10)
@@ -1330,7 +1330,7 @@ class CompleteAdvancedAnalyzer:
         ax4 = plt.subplot(2, 2, 4)
         
         ax4.text(0.05, 0.95, 'ACTION RECOMMENDATIONS:', fontsize=11, fontweight='bold', transform=ax4.transAxes)
-        ax4.text(0.05, 0.85, 'âœ“ QUICK WINS (High Readiness + High Impact):', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.05, 0.85, 'QUICK WINS (High Readiness + High Impact):', fontsize=10, transform=ax4.transAxes)
         
         # Find high readiness, high impact categories
         quick_wins = []
@@ -1340,14 +1340,14 @@ class CompleteAdvancedAnalyzer:
         
         y_pos = 0.78
         for win in quick_wins[:2]:
-            ax4.text(0.1, y_pos, f'â€¢ {win}', fontsize=9, transform=ax4.transAxes)
+            ax4.text(0.1, y_pos, f' {win}', fontsize=9, transform=ax4.transAxes)
             y_pos -= 0.07
         
-        ax4.text(0.1, 0.64, 'â†’ Implement immediately', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.55, 'ðŸ“ˆ BUILD CAPACITY (Low Readiness + High Impact):', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.1, 0.48, 'â€¢ Income', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.1, 0.41, 'â€¢ AI', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.1, 0.34, 'â†’ Invest in capability building', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.1, 0.64, 'Implement immediately', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.55, 'BUILD CAPACITY (Low Readiness + High Impact):', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.1, 0.48, 'Income', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.1, 0.41, 'AI', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.1, 0.34, 'Invest in capability building', fontsize=9, transform=ax4.transAxes)
         
         ax4.axis('off')
         
@@ -1380,8 +1380,8 @@ class CompleteAdvancedAnalyzer:
                        alpha=0.7, edgecolors='black', linewidth=1)
             ax1.annotate(info['name'][:10], (readiness, impact), fontsize=8, ha='center')
         
-        ax1.set_xlabel('Readiness Level â†’')
-        ax1.set_ylabel('Impact Potential â†’')
+        ax1.set_xlabel('Readiness Level -->')
+        ax1.set_ylabel('Impact Potential -->')
         ax1.set_title('Intervention Opportunity Matrix', fontweight='bold')
         ax1.grid(True, alpha=0.3)
         ax1.axhline(y=5, color='gray', linestyle='--')
@@ -1439,15 +1439,15 @@ class CompleteAdvancedAnalyzer:
         ax4 = plt.subplot(2, 2, 4)
         
         ax4.text(0.05, 0.95, 'INTERVENTION STRATEGY:', fontsize=11, fontweight='bold', transform=ax4.transAxes)
-        ax4.text(0.05, 0.85, 'âœ“ IMMEDIATE ACTIONS (Month 1-3):', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.1, 0.78, 'â€¢ Job Losses', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.1, 0.71, 'â€¢ Diversification', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.60, 'ðŸ“ˆ CAPACITY BUILDING (Month 4-9):', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.1, 0.53, 'â€¢ Technology Adoption Barriers', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.40, 'âœ“ SUCCESS METRICS:', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.1, 0.33, 'â€¢ Month 3: Quick wins delivered', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.1, 0.26, 'â€¢ Month 6: Capacity gaps closed', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.1, 0.19, 'â€¢ Month 12: Full implementation', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.85, 'IMMEDIATE ACTIONS (Month 1-3):', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.1, 0.78, 'Job Losses', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.1, 0.71, 'Diversification', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.60, 'CAPACITY BUILDING (Month 4-9):', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.1, 0.53, 'Technology Adoption Barriers', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.40, 'SUCCESS METRICS:', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.1, 0.33, 'Month 3: Quick wins delivered', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.1, 0.26, 'Month 6: Capacity gaps closed', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.1, 0.19, 'Month 12: Full implementation', fontsize=9, transform=ax4.transAxes)
         
         ax4.axis('off')
         
@@ -1495,8 +1495,8 @@ class CompleteAdvancedAnalyzer:
         
         ax1.axhline(y=5, color='gray', linestyle='--', alpha=0.5)
         ax1.axvline(x=5, color='gray', linestyle='--', alpha=0.5)
-        ax1.set_xlabel('Interest Level â†’')
-        ax1.set_ylabel('Power/Influence â†’')
+        ax1.set_xlabel('Interest Level ')
+        ax1.set_ylabel('Power/Influence ')
         ax1.set_title('Stakeholder Power-Interest Grid', fontweight='bold')
         ax1.set_xlim(0, 10)
         ax1.set_ylim(0, 10)
@@ -1514,22 +1514,22 @@ class CompleteAdvancedAnalyzer:
         keep_satisfied = [k for k, v in stakeholder_map.items() if v['power'] > 5 and v['interest'] <= 5]
         keep_informed = [k for k, v in stakeholder_map.items() if v['power'] <= 5 and v['interest'] > 5]
         
-        ax2.text(0.05, 0.85, 'ðŸ”´ MANAGE CLOSELY (High Power + High Interest):', fontsize=10, transform=ax2.transAxes)
+        ax2.text(0.05, 0.85, 'MANAGE CLOSELY (High Power + High Interest):', fontsize=10, transform=ax2.transAxes)
         y_pos = 0.78
         for s in manage_closely[:2]:
-            ax2.text(0.1, y_pos, f'â€¢ {s}', fontsize=9, transform=ax2.transAxes)
+            ax2.text(0.1, y_pos, f' {s}', fontsize=9, transform=ax2.transAxes)
             y_pos -= 0.07
         
-        ax2.text(0.05, 0.60, 'ðŸŸ¡ KEEP SATISFIED (High Power + Low Interest):', fontsize=10, transform=ax2.transAxes)
+        ax2.text(0.05, 0.60, 'KEEP SATISFIED (High Power + Low Interest):', fontsize=10, transform=ax2.transAxes)
         y_pos = 0.53
         for s in keep_satisfied[:2]:
-            ax2.text(0.1, y_pos, f'â€¢ {s}', fontsize=9, transform=ax2.transAxes)
+            ax2.text(0.1, y_pos, f' {s}', fontsize=9, transform=ax2.transAxes)
             y_pos -= 0.07
         
-        ax2.text(0.05, 0.35, 'ðŸ”µ KEEP INFORMED (Low Power + High Interest):', fontsize=10, transform=ax2.transAxes)
+        ax2.text(0.05, 0.35, 'KEEP INFORMED (Low Power + High Interest):', fontsize=10, transform=ax2.transAxes)
         y_pos = 0.28
         for s in keep_informed[:2]:
-            ax2.text(0.1, y_pos, f'â€¢ {s}', fontsize=9, transform=ax2.transAxes)
+            ax2.text(0.1, y_pos, f' {s}', fontsize=9, transform=ax2.transAxes)
             y_pos -= 0.07
         
         ax2.axis('off')
@@ -1712,25 +1712,25 @@ class CompleteAdvancedAnalyzer:
         alignment = 100 - np.mean(np.abs(gaps)) * 10
         
         ax4.text(0.05, 0.95, 'REALITY CHECK FINDINGS:', fontsize=11, fontweight='bold', transform=ax4.transAxes)
-        ax4.text(0.05, 0.85, f'ðŸ“Š ALIGNMENT SCORE: {alignment:.1f}%', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.05, 0.75, 'ðŸ”´ OVER-DISCUSSED (vs Reality):', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.05, 0.85, f'ALIGNMENT SCORE: {alignment:.1f}%', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.05, 0.75, 'OVER-DISCUSSED (vs Reality):', fontsize=10, transform=ax4.transAxes)
         
         over_discussed = [categories[i] for i, g in enumerate(gaps) if g > 1]
         y_pos = 0.68
         for cat in over_discussed[:2]:
-            ax4.text(0.1, y_pos, f'â€¢ {cat}', fontsize=9, transform=ax4.transAxes)
+            ax4.text(0.1, y_pos, f' {cat}', fontsize=9, transform=ax4.transAxes)
             y_pos -= 0.07
         
-        ax4.text(0.05, 0.50, 'ðŸŸ¡ UNDER-DISCUSSED (vs Reality):', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.05, 0.50, 'UNDER-DISCUSSED (vs Reality):', fontsize=10, transform=ax4.transAxes)
         under_discussed = [categories[i] for i, g in enumerate(gaps) if g < -1]
         y_pos = 0.43
         for cat in under_discussed[:2]:
-            ax4.text(0.1, y_pos, f'â€¢ {cat}', fontsize=9, transform=ax4.transAxes)
+            ax4.text(0.1, y_pos, f' {cat}', fontsize=9, transform=ax4.transAxes)
             y_pos -= 0.07
         
-        ax4.text(0.05, 0.30, 'ðŸ“Œ RECOMMENDATIONS:', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.1, 0.23, 'â€¢ Reframe job loss narrative with data', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.1, 0.16, 'â€¢ Increase focus on youth retention', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.30, '- RECOMMENDATIONS:', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.1, 0.23, 'Reframe job loss narrative with data', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.1, 0.16, 'Increase focus on youth retention', fontsize=9, transform=ax4.transAxes)
         
         ax4.axis('off')
         
@@ -1807,13 +1807,13 @@ class CompleteAdvancedAnalyzer:
         ax4 = plt.subplot(2, 2, 4)
         
         ax4.text(0.05, 0.95, 'BENCHMARK INSIGHTS:', fontsize=11, fontweight='bold', transform=ax4.transAxes)
-        ax4.text(0.05, 0.85, 'ðŸ“Š BEST PRACTICE LEARNINGS:', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.1, 0.78, 'â€¢ Strong youth engagement programs', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.1, 0.71, 'â€¢ Integrated tech-economy strategy', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.60, 'ðŸŽ¯ YOUR STRENGTHS:', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.1, 0.53, 'â€¢ Community awareness', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.1, 0.46, 'â€¢ Problem identification', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.35, 'âš  CRITICAL GAPS:', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.05, 0.85, 'BEST PRACTICE LEARNINGS:', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.1, 0.78, 'Strong youth engagement programs', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.1, 0.71, 'Integrated tech-economy strategy', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.60, 'YOUR STRENGTHS:', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.1, 0.53, 'Community awareness', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.1, 0.46, 'Problem identification', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.35, '- CRITICAL GAPS:', fontsize=10, transform=ax4.transAxes)
         ax4.text(0.1, 0.28, f'1. Leadership Commitment ({gaps[0]:.1f})', fontsize=9, transform=ax4.transAxes)
         ax4.text(0.1, 0.21, f'2. Resource Allocation ({gaps[1]:.1f})', fontsize=9, transform=ax4.transAxes)
         
@@ -1901,12 +1901,12 @@ class CompleteAdvancedAnalyzer:
         ax4 = plt.subplot(2, 2, 4)
         
         ax4.text(0.05, 0.95, 'MESSAGE REFRAMING STRATEGIES:', fontsize=11, fontweight='bold', transform=ax4.transAxes)
-        ax4.text(0.05, 0.85, 'ðŸ”„ KEY REFRAMINGS:', fontsize=10, transform=ax4.transAxes)
-        ax4.text(0.05, 0.75, 'Job Losses â†’ Economic Renewal', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.68, '"Crisis of unemployment" â†’ "Opportunity for reskilling"', fontsize=8, transform=ax4.transAxes)
-        ax4.text(0.05, 0.58, 'Tech Barriers â†’ Digital Empowerment', fontsize=9, transform=ax4.transAxes)
-        ax4.text(0.05, 0.51, '"Too difficult to learn" â†’ "Step-by-step support available"', fontsize=8, transform=ax4.transAxes)
-        ax4.text(0.05, 0.40, 'ðŸ“Š TARGET MESSAGES:', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.05, 0.85, 'KEY REFRAMINGS:', fontsize=10, transform=ax4.transAxes)
+        ax4.text(0.05, 0.75, 'Job Losses  Economic Renewal', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.68, '"Crisis of unemployment"  "Opportunity for reskilling"', fontsize=8, transform=ax4.transAxes)
+        ax4.text(0.05, 0.58, 'Tech Barriers  Digital Empowerment', fontsize=9, transform=ax4.transAxes)
+        ax4.text(0.05, 0.51, '"Too difficult to learn"  "Step-by-step support available"', fontsize=8, transform=ax4.transAxes)
+        ax4.text(0.05, 0.40, 'TARGET MESSAGES:', fontsize=10, transform=ax4.transAxes)
         ax4.text(0.05, 0.33, 'For Youth: "Be part of the transformation"', fontsize=8, transform=ax4.transAxes)
         ax4.text(0.05, 0.26, 'For Business: "Invest in the future"', fontsize=8, transform=ax4.transAxes)
         ax4.text(0.05, 0.19, 'For Workers: "Skills for tomorrow"', fontsize=8, transform=ax4.transAxes)
@@ -1976,7 +1976,7 @@ class CompleteAdvancedAnalyzer:
         
         # Right panel
         ax2.text(0.05, 0.95, 'BRIDGE CONCEPT ANALYSIS:', fontsize=11, fontweight='bold', transform=ax2.transAxes)
-        ax2.text(0.05, 0.85, 'ðŸ”— STRONGEST BRIDGES (connect most categories):', fontsize=10, transform=ax2.transAxes)
+        ax2.text(0.05, 0.85, 'STRONGEST BRIDGES (connect most categories):', fontsize=10, transform=ax2.transAxes)
         
         # Count connections
         bridge_connections = []
@@ -1989,11 +1989,11 @@ class CompleteAdvancedAnalyzer:
             ax2.text(0.08, y_pos, f'{i+1}. {bridge} ({connections} categories)', fontsize=9, transform=ax2.transAxes)
             y_pos -= 0.07
         
-        ax2.text(0.05, 0.50, 'ðŸŽ¯ STRATEGIC USE:', fontsize=10, fontweight='bold', transform=ax2.transAxes)
+        ax2.text(0.05, 0.50, 'STRATEGIC USE:', fontsize=10, fontweight='bold', transform=ax2.transAxes)
         if bridge_concepts:
             ax2.text(0.08, 0.43, f'"{bridge_concepts[0]}" - Universal connector', fontsize=9, transform=ax2.transAxes)
-            ax2.text(0.10, 0.36, 'â€¢ Links tech awareness to income', fontsize=8, transform=ax2.transAxes)
-            ax2.text(0.10, 0.29, 'â€¢ Addresses barriers while enabling youth', fontsize=8, transform=ax2.transAxes)
+            ax2.text(0.10, 0.36, 'Links tech awareness to income', fontsize=8, transform=ax2.transAxes)
+            ax2.text(0.10, 0.29, 'Addresses barriers while enabling youth', fontsize=8, transform=ax2.transAxes)
         
         ax2.axis('off')
         
@@ -2146,35 +2146,35 @@ class CompleteAdvancedAnalyzer:
         ax8 = plt.subplot(3, 3, 8)
         ax8.text(0.05, 0.95, '8. SUCCESS METRICS:', fontsize=10, fontweight='bold', transform=ax8.transAxes)
         ax8.text(0.05, 0.85, '3 Months:', fontsize=9, fontweight='bold', transform=ax8.transAxes)
-        ax8.text(0.05, 0.78, 'â€¢ Stakeholder alignment', fontsize=8, transform=ax8.transAxes)
-        ax8.text(0.05, 0.71, 'â€¢ Quick wins delivered', fontsize=8, transform=ax8.transAxes)
+        ax8.text(0.05, 0.78, 'Stakeholder alignment', fontsize=8, transform=ax8.transAxes)
+        ax8.text(0.05, 0.71, 'Quick wins delivered', fontsize=8, transform=ax8.transAxes)
         ax8.text(0.05, 0.60, '6 Months:', fontsize=9, fontweight='bold', transform=ax8.transAxes)
-        ax8.text(0.05, 0.53, 'â€¢ Pilot results positive', fontsize=8, transform=ax8.transAxes)
-        ax8.text(0.05, 0.46, 'â€¢ Capacity gaps closing', fontsize=8, transform=ax8.transAxes)
+        ax8.text(0.05, 0.53, 'Pilot results positive', fontsize=8, transform=ax8.transAxes)
+        ax8.text(0.05, 0.46, 'Capacity gaps closing', fontsize=8, transform=ax8.transAxes)
         ax8.text(0.05, 0.35, '12 Months:', fontsize=9, fontweight='bold', transform=ax8.transAxes)
-        ax8.text(0.05, 0.28, 'â€¢ 50% objectives met', fontsize=8, transform=ax8.transAxes)
-        ax8.text(0.05, 0.21, 'â€¢ Scaling underway', fontsize=8, transform=ax8.transAxes)
+        ax8.text(0.05, 0.28, '50% objectives met', fontsize=8, transform=ax8.transAxes)
+        ax8.text(0.05, 0.21, 'Scaling underway', fontsize=8, transform=ax8.transAxes)
         ax8.axis('off')
         
         # Panel 9: Critical Path
         ax9 = plt.subplot(3, 3, 9)
         ax9.text(0.05, 0.95, '9. CRITICAL PATH:', fontsize=10, fontweight='bold', transform=ax9.transAxes)
         ax9.text(0.05, 0.85, 'MONTH 1-3: FOUNDATION', fontsize=9, fontweight='bold', transform=ax9.transAxes)
-        ax9.text(0.05, 0.78, 'âœ“ Secure leadership commitment', fontsize=8, transform=ax9.transAxes)
-        ax9.text(0.05, 0.71, 'âœ“ Form implementation team', fontsize=8, transform=ax9.transAxes)
+        ax9.text(0.05, 0.78, 'Secure leadership commitment', fontsize=8, transform=ax9.transAxes)
+        ax9.text(0.05, 0.71, 'Form implementation team', fontsize=8, transform=ax9.transAxes)
         ax9.text(0.05, 0.60, 'MONTH 4-6: BUILD', fontsize=9, fontweight='bold', transform=ax9.transAxes)
-        ax9.text(0.05, 0.53, 'âœ“ Address tech barriers', fontsize=8, transform=ax9.transAxes)
-        ax9.text(0.05, 0.46, 'âœ“ Youth engagement program', fontsize=8, transform=ax9.transAxes)
+        ax9.text(0.05, 0.53, 'Address tech barriers', fontsize=8, transform=ax9.transAxes)
+        ax9.text(0.05, 0.46, 'Youth engagement program', fontsize=8, transform=ax9.transAxes)
         ax9.text(0.05, 0.35, 'MONTH 7-9: ACCELERATE', fontsize=9, fontweight='bold', transform=ax9.transAxes)
-        ax9.text(0.05, 0.28, 'âœ“ Scale successful pilots', fontsize=8, transform=ax9.transAxes)
-        ax9.text(0.05, 0.21, 'âœ“ Expand partnerships', fontsize=8, transform=ax9.transAxes)
+        ax9.text(0.05, 0.28, 'Scale successful pilots', fontsize=8, transform=ax9.transAxes)
+        ax9.text(0.05, 0.21, 'Expand partnerships', fontsize=8, transform=ax9.transAxes)
         ax9.text(0.05, 0.10, 'MONTH 10-12: SUSTAIN', fontsize=9, fontweight='bold', transform=ax9.transAxes)
-        ax9.text(0.05, 0.03, 'âœ“ Institutionalize changes', fontsize=8, transform=ax9.transAxes)
+        ax9.text(0.05, 0.03, 'Institutionalize changes', fontsize=8, transform=ax9.transAxes)
         ax9.axis('off')
         
         # Add universal legend for bar colors
         legend_elements = [
-            Patch(facecolor='green', label='Good (â‰¥7)'),
+            Patch(facecolor='green', label='Good (>=7)'),
             Patch(facecolor='yellow', label='Moderate (4-7)'),
             Patch(facecolor='red', label='Critical (<4)'),
             Patch(facecolor='orange', label='Concerning')
@@ -2212,9 +2212,9 @@ class CompleteAdvancedAnalyzer:
             print(f"\nExecuting Analysis {num}: {name}")
             try:
                 func()
-                print(f"âœ” Analysis {num} complete")
+                print(f" Analysis {num} complete")
             except Exception as e:
-                print(f"âš  Error in Analysis {num}: {e}")
+                print(f" Error in Analysis {num}: {e}")
                 import traceback
                 traceback.print_exc()
         
